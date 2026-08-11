@@ -1,0 +1,78 @@
+<!-- ================= NAVBAR ================= -->
+
+<nav class="fixed top-0 left-0 right-0 bg-white shadow-lg z-50">
+
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="flex justify-between items-center h-16">
+
+      <a routerLink="/" class="text-3xl font-bold text-blue-600 no-underline">
+        FT Store
+      </a>
+
+      <!-- Desktop Menu -->
+
+      <div class="hidden md:flex gap-8">
+
+        <a routerLink="/" class="hover:text-blue-600 no-underline text-gray-700 font-medium">Home</a>
+        <a routerLink="/product" class="hover:text-blue-600 no-underline text-gray-700 font-medium">Products</a>
+        <a routerLink="/" class="hover:text-blue-600 no-underline text-gray-700 font-medium">Categories</a>
+        <a routerLink="/" class="hover:text-blue-600 no-underline text-gray-700 font-medium">About</a>
+        <a routerLink="/" class="hover:text-blue-600 no-underline text-gray-700 font-medium">Contact</a>
+
+      </div>
+
+      <!-- Desktop Buttons -->
+
+      <div class="hidden md:flex gap-3">
+
+        <button class="border px-5 py-2 rounded-lg font-medium">
+          Login
+        </button>
+
+        <button class="bg-blue-600 text-white px-5 py-2 rounded-lg font-medium">
+          Register
+        </button>
+
+      </div>
+
+      <!-- Mobile -->
+
+      <button class="md:hidden text-3xl" (click)="toggleMenu()">
+
+        ☰
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Mobile Menu -->
+
+  @if(menuOpen){
+
+  <div class="md:hidden bg-white shadow-lg">
+
+    <a routerLink="/" (click)="toggleMenu()"
+      class="block px-6 py-3 hover:bg-gray-100 no-underline text-gray-700 font-medium">Home</a>
+    <a routerLink="/" (click)="toggleMenu()"
+      class="block px-6 py-3 hover:bg-gray-100 no-underline text-gray-700 font-medium">Products</a>
+    <a routerLink="/" (click)="toggleMenu()"
+      class="block px-6 py-3 hover:bg-gray-100 no-underline text-gray-700 font-medium">Categories</a>
+    <a routerLink="/" (click)="toggleMenu()"
+      class="block px-6 py-3 hover:bg-gray-100 no-underline text-gray-700 font-medium">About</a>
+    <a routerLink="/" (click)="toggleMenu()"
+      class="block px-6 py-3 hover:bg-gray-100 no-underline text-gray-700 font-medium">Contact</a>
+
+  </div>
+
+  }
+
+</nav>
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<main class="pt-16">
+  <router-outlet></router-outlet>
+</main>

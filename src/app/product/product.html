@@ -1,0 +1,164 @@
+<div class="min-h-screen bg-gray-100 py-12 px-6">
+
+  <div class="max-w-6xl mx-auto">
+    <!-- Product Detail Card -->
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+
+      <div class="grid grid-cols-1 md:grid-cols-2">
+
+
+        <!-- ================= PRODUCT IMAGE ================= -->
+
+        <div class="bg-gray-50 flex items-center justify-center p-8">
+
+          <img
+            [src]="image"
+            [alt]="name"
+            class="w-full max-w-lg h-[450px] object-cover rounded-xl shadow-md"
+          />
+
+        </div>
+
+
+        <!-- ================= PRODUCT INFORMATION ================= -->
+
+        <div class="p-8 md:p-12 flex flex-col justify-center">
+
+
+          <!-- Product Name -->
+
+          <h1 class="text-4xl font-bold text-gray-900 mb-4">
+            {{ name }}
+          </h1>
+
+
+          <!-- Product ID -->
+
+          <p class="text-sm text-gray-500 mb-6">
+            Product ID: #{{ pro_id }}
+          </p>
+
+
+          <!-- Price -->
+
+          <div class="mb-6">
+
+            <span class="text-4xl font-bold text-blue-600">
+              ${{ price }}
+            </span>
+
+            <br>
+
+            <span class="text-xl font-bold text-blue-600"> <br>
+              ៛{{ price | tokhr }}
+            </span>
+
+          </div>
+
+
+          <!-- Stock -->
+
+          <div class="mb-6">
+
+            @if (stock && +stock > 0) {
+
+              <span
+                class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-600"
+              >
+                In Stock: {{ stock }}
+              </span>
+
+            } @else {
+
+              <span
+                class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-red-100 text-red-600"
+              >
+                AVAILABLE
+              </span>
+
+            }
+
+          </div>
+
+
+          <!-- Description -->
+
+          <div class="mb-8">
+
+            <h2 class="text-lg font-semibold text-gray-900 mb-2">
+              Description
+            </h2>
+
+            <p class="text-gray-600 leading-relaxed">
+              {{ description }}
+            </p>
+
+          </div>
+
+
+          <!-- Quantity -->
+
+          @if (stock && +stock > 0) {
+
+            <div class="mb-6">
+
+              <label class="block text-sm font-medium text-gray-700 mb-2">
+                Quantity
+              </label>
+
+              <div class="flex items-center w-32">
+
+                <button
+                  class="w-10 h-10 border border-gray-300 rounded-l-lg hover:bg-gray-100"
+                >
+                  −
+                </button>
+
+                <input
+                  type="number"
+                  value="1"
+                  min="1"
+                  [max]="stock"
+                  class="w-12 h-10 border-t border-b border-gray-300 text-center focus:outline-none"
+                />
+
+                <button
+                  class="w-10 h-10 border border-gray-300 rounded-r-lg hover:bg-gray-100"
+                >
+                  +
+                </button>
+
+              </div>
+
+            </div>
+
+
+            <!-- Add To Cart -->
+
+            <button
+              class="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-semibold transition"
+            >
+              Add to Cart
+            </button>
+
+          } @else {
+
+            <button
+              disabled
+              class="w-full bg-gray-400 text-white py-4 rounded-xl font-semibold cursor-not-allowed"
+            >
+              Out of Stock
+            </button>
+
+          }
+
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
